@@ -7,7 +7,7 @@
     body {
         margin: 0;
         overflow: hidden;
-        background: radial-gradient(circle at top, #1a1a40, #000);
+        background: linear-gradient(#0a0a2a, #000);
         font-family: 'Segoe UI', sans-serif;
         color: white;
         text-align: center;
@@ -24,8 +24,8 @@
     }
 
     .start button {
-        font-size: 28px;
-        padding: 20px 40px;
+        font-size: 26px;
+        padding: 18px 36px;
         border-radius: 40px;
         border: none;
         background: pink;
@@ -33,25 +33,25 @@
         box-shadow: 0 0 20px hotpink;
     }
 
+    .card {
+        max-width: 600px;
+        margin: 80px auto;
+        padding: 30px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 25px;
+        box-shadow: 0 0 30px rgba(255,105,180,0.4);
+        animation: fadeIn 2s ease;
+    }
+
     h1 {
-        margin-top: 40px;
-        font-size: 52px;
-        animation: glow 2s infinite alternate;
+        font-size: 40px;
+        color: pink;
+        text-shadow: 0 0 20px hotpink;
     }
 
-    @keyframes glow {
-        from { text-shadow: 0 0 10px pink; }
-        to { text-shadow: 0 0 30px hotpink; }
-    }
-
-    textarea {
-        margin-top: 20px;
-        width: 320px;
-        height: 120px;
-        border-radius: 12px;
-        border: none;
-        padding: 10px;
-        font-size: 16px;
+    p {
+        font-size: 20px;
+        line-height: 1.6;
     }
 
     .love {
@@ -59,6 +59,11 @@
         font-size: 30px;
         color: pink;
         text-shadow: 0 0 15px hotpink;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
     }
 
     canvas {
@@ -72,25 +77,29 @@
 <body>
 
 <div class="start" id="start">
-    <button onclick="start()">🎄 Відкрити 🎄</button>
+    <button onclick="start()">❄️ Відкрити ❄️</button>
 </div>
 
-<h1>🎉 З Новим роком 2026 🎉</h1>
-<p>Напиши свої бажання ✨</p>
-<textarea placeholder="Я бажаю..."></textarea>
-<div class="love">Люблю тебе 💗</div>
+<div class="card" id="card" style="display:none;">
+    <h1>Вітаю тебе з Новим роком 2026 🎄</h1>
+    <p>
+        Бажаю тобі щастя, тепла та спокою в серці.<br>
+        Нехай цей рік подарує багато усмішок,<br>
+        здійснить мрії та принесе лише хороші моменти ✨
+    </p>
+    <div class="love">Люблю тебе 💗</div>
+</div>
 
 <audio id="music" loop>
-    <!-- Можеш замінити файл на свій Last Christmas -->
     <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
 </audio>
 
 <canvas id="snow"></canvas>
-<canvas id="fireworks"></canvas>
 
 <script>
 function start() {
     document.getElementById("start").style.display = "none";
+    document.getElementById("card").style.display = "block";
     document.getElementById("music").play();
 }
 
@@ -120,53 +129,6 @@ function drawSnow() {
     requestAnimationFrame(drawSnow);
 }
 drawSnow();
-
-/* 🎆 FIREWORKS WITH HEARTS */
-const fw = document.getElementById("fireworks");
-const f = fw.getContext("2d");
-fw.width = innerWidth;
-fw.height = innerHeight;
-
-let rockets=[];
-
-function launch(){
-    rockets.push({x:Math.random()*innerWidth,y:innerHeight,vy:7});
-}
-
-function heart(x,y,size,color){
-    f.fillStyle=color;
-    f.beginPath();
-    f.moveTo(x,y);
-    f.bezierCurveTo(x-size,y-size,x-size*2,y+size/3,x,y+size*1.5);
-    f.bezierCurveTo(x+size*2,y+size/3,x+size,y-size,x,y);
-    f.fill();
-}
-
-function animateFW(){
-    f.fillStyle="rgba(0,0,0,0.2)";
-    f.fillRect(0,0,fw.width,fw.height);
-
-    rockets.forEach((r,i)=>{
-        f.fillStyle="white";
-        f.fillRect(r.x,r.y,2,10);
-        r.y-=r.vy;
-        if(r.y<innerHeight/2){
-            for(let j=0;j<15;j++){
-                heart(
-                    r.x+Math.random()*80-40,
-                    r.y+Math.random()*80-40,
-                    6,
-                    "hotpink"
-                );
-            }
-            rockets.splice(i,1);
-        }
-    });
-    requestAnimationFrame(animateFW);
-}
-
-setInterval(launch,900);
-animateFW();
 </script>
 
 </body>
