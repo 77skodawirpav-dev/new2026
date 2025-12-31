@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>З Новим роком 2026</title>
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        background: radial-gradient(circle at top, #1a1a40, #000);
+        font-family: 'Segoe UI', sans-serif;
+        color: white;
+        text-align: center;
+    }
+
+    .start {
+        position: fixed;
+        inset: 0;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+    }
+
+    .start button {
+        font-size: 28px;
+        padding: 20px 40px;
+        border-radius: 40px;
+        border: none;
+        background: pink;
+        cursor: pointer;
+        box-shadow: 0 0 20px hotpink;
+    }
+
+    h1 {
+        margin-top: 40px;
+        font-size: 52px;
+        animation: glow 2s infinite alternate;
+    }
+
+    @keyframes glow {
+        from { text-shadow: 0 0 10px pink; }
+        to { text-shadow: 0 0 30px hotpink; }
+    }
+
+    textarea {
+        margin-top: 20px;
+        width: 320px;
+        height: 120px;
+        border-radius: 12px;
+        border: none;
+        padding: 10px;
+        font-size: 16px;
+    }
+
+    .love {
+        margin-top: 25px;
+        font-size: 30px;
+        color: pink;
+        text-shadow: 0 0 15px hotpink;
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="start" id="start">
+    <button onclick="start()">🎄 Відкрити 🎄</button>
+</div>
+
+<h1>🎉 З Новим роком 2026 🎉</h1>
+<p>Напиши свої бажання ✨</p>
+<textarea placeholder="Я бажаю..."></textarea>
+<div class="love">Люблю тебе 💗</div>
+
+<audio id="music" loop>
+    <!-- Можеш замінити файл на свій Last Christmas -->
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3">
+</audio>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<script>
+function start() {
+    document.getElementById("start").style.display = "none";
+    document.getElementById("music").play();
+}
+
+/* ❄️ SNOW */
+const snow = document.getElementById("snow");
+const s = snow.getContext("2d");
+snow.width = innerWidth;
+snow.height = innerHeight;
+
+let flakes = Array.from({length: 200}, () => ({
+    x: Math.random()*innerWidth,
+    y: Math.random()*innerHeight,
+    r: Math.random()*3+1,
+    v: Math.random()+0.5
+}));
+
+function drawSnow() {
+    s.clearRect(0,0,snow.width,snow.height);
+    s.fillStyle="white";
+    flakes.forEach(f=>{
+        s.beginPath();
+        s.arc(f.x,f.y,f.r,0,Math.PI*2);
+        s.fill();
+        f.y+=f.v;
+        if(f.y>innerHeight){f.y=0;f.x=Math.random()*innerWidth;}
+    });
+    requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+/* 🎆 FIREWORKS WITH HEARTS */
+const fw = document.getElementById("fireworks");
+const f = fw.getContext("2d");
+fw.width = innerWidth;
+fw.height = innerHeight;
+
+let rockets=[];
+
+function launch(){
+    rockets.push({x:Math.random()*innerWidth,y:innerHeight,vy:7});
+}
+
+function heart(x,y,size,color){
+    f.fillStyle=color;
+    f.beginPath();
+    f.moveTo(x,y);
+    f.bezierCurveTo(x-size,y-size,x-size*2,y+size/3,x,y+size*1.5);
+    f.bezierCurveTo(x+size*2,y+size/3,x+size,y-size,x,y);
+    f.fill();
+}
+
+function animateFW(){
+    f.fillStyle="rgba(0,0,0,0.2)";
+    f.fillRect(0,0,fw.width,fw.height);
+
+    rockets.forEach((r,i)=>{
+        f.fillStyle="white";
+        f.fillRect(r.x,r.y,2,10);
+        r.y-=r.vy;
+        if(r.y<innerHeight/2){
+            for(let j=0;j<15;j++){
+                heart(
+                    r.x+Math.random()*80-40,
+                    r.y+Math.random()*80-40,
+                    6,
+                    "hotpink"
+                );
+            }
+            rockets.splice(i,1);
+        }
+    });
+    requestAnimationFrame(animateFW);
+}
+
+setInterval(launch,900);
+animateFW();
+</script>
+
+</body>
+</html>
